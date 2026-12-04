@@ -1,104 +1,51 @@
-\# Варіант 1: B2C Інтернет-магазин електроніки
+# Варіант 1: B2C Інтернет-магазин електроніки
 
-
-
-\## Опис предметної області
-
+## Опис предметної області
 Веб-застосунок інтернет-магазину електроніки.
+- **Категорії (`CATEGORY`)** об'єднують товари (`PRODUCT`) — зв'язок `1:N` (в одній категорії багато товарів).
+- **Користувачі (`USER`)** роблять замовлення (`ORDER`) — зв'язок `1:N` (один користувач може оформити багато замовлень).
+- **Замовлення (`ORDER`)** і **товари (`PRODUCT`)** пов'язані через проміжну сутність **позиції замовлення (`ORDER_ITEM`)** — зв'язок `M:N`, де зберігаються `quantity` (кількість) та `priceAtPurchase` (ціна на момент покупки).
+- **Ролі:** `USER` (Покупець), `MANAGER` (Менеджер магазину), `ADMIN` (Системний адмін).
 
-\- \*\*Категорії (`CATEGORY`)\*\* об'єднують товари (`PRODUCT`) — зв'язок `1:N` (в одній категорії багато товарів).
-
-\- \*\*Користувачі (`USER`)\*\* роблять замовлення (`ORDER`) — зв'язок `1:N` (один користувач може оформити багато замовлень).
-
-\- \*\*Замовлення (`ORDER`)\*\* і \*\*товари (`PRODUCT`)\*\* пов'язані через проміжну сутність \*\*позиції замовлення (`ORDER\_ITEM`)\*\* — зв'язок `M:N`, де зберігаються `quantity` (кількість) та `priceAtPurchase` (ціна на момент покупки).
-
-\- \*\*Ролі:\*\* `USER` (Покупець), `MANAGER` (Менеджер магазину), `ADMIN` (Системний адмін).
-
-
-
-\## ER-діаграма (Mermaid)
-
-
+## ER-діаграма (Mermaid)
 
 ```mermaid
-
 erDiagram
+    USER ||--o{ ORDER : places
+    CATEGORY ||--o{ PRODUCT : contains
+    ORDER ||--|{ ORDER_ITEM : includes
+    PRODUCT ||--o{ ORDER_ITEM : appears_in
 
-&#x20;   USER ||--o{ ORDER : places
+    USER {
+        int id PK
+        string email
+        string role
+    }
 
-&#x20;   CATEGORY ||--o{ PRODUCT : contains
+    CATEGORY {
+        int id PK
+        string name
+    }
 
-&#x20;   ORDER ||--|{ ORDER\_ITEM : includes
+    PRODUCT {
+        int id PK
+        int categoryId FK
+        string title
+        float price
+    }
 
-&#x20;   PRODUCT ||--o{ ORDER\_ITEM : appears\_in
+    ORDER {
+        int id PK
+        int userId FK
+        float totalAmount
+        string status
+    }
 
-
-
-&#x20;   USER {
-
-&#x20;       int id PK
-
-&#x20;       string email
-
-&#x20;       string role
-
-&#x20;   }
-
-
-
-&#x20;   CATEGORY {
-
-&#x20;       int id PK
-
-&#x20;       string name
-
-&#x20;   }
-
-
-
-&#x20;   PRODUCT {
-
-&#x20;       int id PK
-
-&#x20;       int categoryId FK
-
-&#x20;       string title
-
-&#x20;       float price
-
-&#x20;   }
-
-
-
-&#x20;   ORDER {
-
-&#x20;       int id PK
-
-&#x20;       int userId FK
-
-&#x20;       float totalAmount
-
-&#x20;       string status
-
-&#x20;   }
-
-
-
-&#x20;   ORDER\_ITEM {
-
-&#x20;       int id PK
-
-&#x20;       int orderId FK
-
-&#x20;       int productId FK
-
-&#x20;       int quantity
-
-&#x20;       float priceAtPurchase
-
-&#x20;   }
-
+    ORDER_ITEM {
+        int id PK
+        int orderId FK
+        int productId FK
+        int quantity
+        float priceAtPurchase
+    }
 ```
-
-
-
